@@ -1,0 +1,921 @@
+/* Café Theme Variables */
+:root {
+    --primary-brown: #8B4513;
+    --secondary-brown: #D2691E;
+    --light-cream: #F5F5DC;
+    --dark-cream: #F0E68C;
+    --espresso: #3C2415;
+    --mocha: #8B7355;
+    --coffee-light: #DEB887;
+    --text-dark: #2F1B14;
+    --text-light: #F5F5DC;
+    --background-light: #FFF8DC;
+    --background-dark: #2F1B14;
+    --card-light: #FFFFFF;
+    --card-dark: #4A3429;
+    --border-light: #E0E0E0;
+    --border-dark: #5A4136;
+    --shadow-light: rgba(139, 69, 19, 0.1);
+    --shadow-dark: rgba(0, 0, 0, 0.3);
+    --accent-green: #90EE90;
+    --accent-red: #FFB6C1;
+    --accent-blue: #87CEEB;
+    --accent-orange: #FFD4AA;
+}
+
+[data-theme="dark"] {
+    --text-color: var(--text-light);
+    --background-color: var(--background-dark);
+    --card-background: var(--card-dark);
+    --border-color: var(--border-dark);
+    --shadow-color: var(--shadow-dark);
+}
+
+[data-theme="light"] {
+    --text-color: var(--text-dark);
+    --background-color: var(--background-light);
+    --card-background: var(--card-light);
+    --border-color: var(--border-light);
+    --shadow-color: var(--shadow-light);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, var(--primary-brown) 0%, var(--secondary-brown) 100%);
+    padding: 2rem 0;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 4px 0 20px var(--shadow-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3rem;
+    color: var(--light-cream);
+}
+
+.logo i {
+    font-size: 2rem;
+    margin-right: 0.5rem;
+}
+
+.logo h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    font-family: 'Brush Script MT', cursive;
+}
+
+.nav-menu {
+    padding: 0 1rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: var(--coffee-light);
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(8px);
+}
+
+.nav-item.active {
+    background-color: var(--light-cream);
+    color: var(--primary-brown);
+    font-weight: 600;
+}
+
+.nav-item i {
+    margin-right: 1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.theme-toggle {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.theme-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: var(--light-cream);
+    padding: 0.8rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.theme-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.page-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary-brown);
+    font-family: 'Brush Script MT', cursive;
+}
+
+.date-display {
+    color: var(--secondary-brown);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Button Styles */
+.add-btn, .save-btn, .cancel-btn, .timer-btn, .mode-btn {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-btn {
+    background: var(--primary-brown);
+    color: white;
+}
+
+.add-btn:hover {
+    background: var(--secondary-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-color);
+}
+
+.save-btn {
+    background: var(--accent-green);
+    color: var(--text-dark);
+}
+
+.cancel-btn {
+    background: var(--accent-red);
+    color: var(--text-dark);
+}
+
+/* Dashboard Styles */
+.motivation-card {
+    background: linear-gradient(135deg, var(--card-background) 0%, var(--light-cream) 100%);
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 25px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.motivation-card i {
+    color: var(--secondary-brown);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.motivation-card p {
+    font-size: 1.3rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    background: var(--primary-brown);
+    color: white;
+    padding: 1rem;
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.stat-info h3 {
+    font-size: 1.8rem;
+    color: var(--primary-brown);
+    margin-bottom: 0.5rem;
+}
+
+.stat-info p {
+    color: var(--text-color);
+    opacity: 0.7;
+}
+
+/* Tasks Styles */
+.task-input-card, .event-input-card, .course-input-card, .exam-input-card, .note-input-card {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.task-input-card input, .task-input-card select,
+.event-input-card input, .event-input-card select,
+.course-input-card input, .course-input-card textarea,
+.exam-input-card input, .exam-input-card textarea,
+.note-input-card input, .note-input-card textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    background: var(--background-color);
+    color: var(--text-color);
+    transition: border-color 0.3s ease;
+}
+
+.task-input-card input:focus, .task-input-card select:focus,
+.event-input-card input:focus, .event-input-card select:focus,
+.course-input-card input:focus, .course-input-card textarea:focus,
+.exam-input-card input:focus, .exam-input-card textarea:focus,
+.note-input-card input:focus, .note-input-card textarea:focus {
+    outline: none;
+    border-color: var(--primary-brown);
+}
+
+.task-input-actions, .event-input-actions, .course-input-actions, .exam-input-actions, .note-input-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.tasks-container {
+    background: var(--card-background);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.streak-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary-brown);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.streak-display i {
+    color: #ff6b35;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 12px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.task-item:hover {
+    background: var(--light-cream);
+}
+
+.task-item.completed {
+    opacity: 0.7;
+    text-decoration: line-through;
+}
+
+.task-checkbox {
+    margin-right: 1rem;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-priority {
+    padding: 0.2rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 1rem;
+}
+
+.priority-high {
+    background: var(--accent-red);
+    color: var(--text-dark);
+}
+
+.priority-medium {
+    background: var(--accent-orange);
+    color: var(--text-dark);
+}
+
+.priority-low {
+    background: var(--accent-green);
+    color: var(--text-dark);
+}
+
+.task-delete {
+    background: none;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+.task-delete:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+/* Calendar Styles */
+.calendar-container {
+    background: var(--card-background);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.calendar-nav {
+    background: var(--primary-brown);
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calendar-nav:hover {
+    background: var(--secondary-brown);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1px;
+    background: var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.calendar-day {
+    background: var(--card-background);
+    padding: 1rem;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.calendar-day:hover {
+    background: var(--light-cream);
+}
+
+.calendar-day.today {
+    background: var(--primary-brown);
+    color: white;
+}
+
+.calendar-day.has-event {
+    background: var(--accent-blue);
+}
+
+.calendar-day.has-exam {
+    background: var(--accent-red);
+}
+
+/* Timer Styles */
+.timer-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.timer-modes {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.mode-btn {
+    background: var(--card-background);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+}
+
+.mode-btn.active {
+    background: var(--primary-brown);
+    color: white;
+    border-color: var(--primary-brown);
+}
+
+.timer-display {
+    margin-bottom: 3rem;
+}
+
+.timer-circle {
+    width: 300px;
+    height: 300px;
+    border: 8px solid var(--border-color);
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: var(--card-background);
+}
+
+.timer-progress {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 8px solid var(--primary-brown);
+    border-right-color: transparent;
+    transform: rotate(-90deg);
+    transition: transform 1s linear;
+}
+
+.timer-time {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary-brown);
+}
+
+.timer-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.start-btn {
+    background: var(--accent-green);
+    color: var(--text-dark);
+}
+
+.pause-btn {
+    background: var(--accent-orange);
+    color: var(--text-dark);
+}
+
+.reset-btn {
+    background: var(--accent-red);
+    color: var(--text-dark);
+}
+
+.timer-settings {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.setting-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.setting-group label {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.setting-group input[type="range"] {
+    width: 100%;
+    margin: 0.5rem 0;
+}
+
+.ambient-controls {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.sound-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.sound-btn {
+    background: var(--card-background);
+    border: 2px solid var(--border-color);
+    padding: 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sound-btn:hover {
+    background: var(--light-cream);
+}
+
+.sound-btn.active {
+    background: var(--primary-brown);
+    color: white;
+    border-color: var(--primary-brown);
+}
+
+/* Course Styles */
+.courses-list, .exams-list, .notes-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.course-card, .exam-card, .note-card {
+    background: var(--card-background);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px var(--shadow-color);
+    border: 1px solid var(--border-color);
+}
+
+.course-header, .exam-header, .note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.course-name, .exam-subject, .note-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-brown);
+}
+
+.course-progress {
+    margin: 1rem 0;
+}
+
+.progress-bar {
+    background: var(--border-color);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--primary-brown);
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.syllabus-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.syllabus-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.syllabus-item:hover {
+    background: var(--light-cream);
+}
+
+.syllabus-checkbox {
+    margin-right: 1rem;
+    cursor: pointer;
+}
+
+.syllabus-item.completed {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+/* Exam Styles */
+.exam-date {
+    color: var(--secondary-brown);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.exam-countdown {
+    background: var(--accent-orange);
+    color: var(--text-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.exam-countdown.urgent {
+    background: var(--accent-red);
+    color: white;
+}
+
+.exam-topics {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--background-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+/* Notes Styles */
+.note-content {
+    margin-top: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.note-date {
+    color: var(--secondary-brown);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--accent-red);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 1rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .timer-circle {
+        width: 250px;
+        height: 250px;
+    }
+
+    .timer-progress {
+        width: 250px;
+        height: 250px;
+    }
+
+    .timer-time {
+        font-size: 2.5rem;
+    }
+
+    .calendar-day {
+        min-height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .sound-buttons {
+        flex-wrap: wrap;
+    }
+
+    .timer-controls {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .timer-circle {
+        width: 200px;
+        height: 200px;
+    }
+
+    .timer-progress {
+        width: 200px;
+        height: 200px;
+    }
+
+    .timer-time {
+        font-size: 2rem;
+    }
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-brown);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-brown);
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.bounce-in {
+    animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Focus and Active States */
+.nav-item:focus,
+.add-btn:focus,
+.save-btn:focus,
+.cancel-btn:focus,
+.timer-btn:focus,
+.mode-btn:focus,
+.sound-btn:focus {
+    outline: 2px solid var(--primary-brown);
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.spinner {
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-brown);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

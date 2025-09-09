@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-coffee"></i>
+                <h1>Koala's Cozy Cafe</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#tasks" class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Daily Tasks</span>
+                </a>
+                <a href="#calendar" class="nav-item" data-page="calendar">
+                    <i class="fas fa-calendar"></i>
+                    <span>Calendar</span>
+                </a>
+                <a href="#courses" class="nav-item" data-page="courses">
+                    <i class="fas fa-book"></i>
+                    <span>Courses</span>
+                </a>
+                <a href="#timer" class="nav-item" data-page="timer">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>Focus Timer</span>
+                </a>
+                <a href="#exams" class="nav-item" data-page="exams">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Exams</span>
+                </a>
+                <a href="#notes" class="nav-item" data-page="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Notes</span>
+                </a>
+            </nav>
+            <div class="theme-toggle">
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page active">
+                <div class="page-header">
+                    <h2>Hey Champ! ☕</h2>
+                    <div class="date-display" id="current-date"></div>
+                </div>
+
+                <div class="motivation-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="daily-quote">Success is the sum of small efforts repeated day in and day out.</p>
+                    <small>- Robert Collier</small>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="tasks-completed">0/0</h3>
+                            <p>Tasks Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="task-streak">0</h3>
+                            <p>Day Streak</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="study-time">0h 0m</h3>
+                            <p>Study Time</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="next-exam">No exams</h3>
+                            <p>Next Exam</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upcoming-section">
+                    <h3>Today's Schedule</h3>
+                    <div id="today-tasks" class="task-list"></div>
+                </div>
+            </div>
+
+            <!-- Tasks Page -->
+            <div id="tasks-page" class="page">
+                <div class="page-header">
+                    <h2>Daily Tasks</h2>
+                    <button id="add-task-btn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                </div>
+
+                <div class="task-input-card" id="task-input-card" style="display: none;">
+                    <input type="text" id="task-input" placeholder="What needs to be done?" maxlength="100">
+                    <select id="task-priority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <div class="task-input-actions">
+                        <button id="save-task-btn" class="save-btn">Save</button>
+                        <button id="cancel-task-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="tasks-container">
+                    <div class="task-stats">
+                        <div class="streak-display">
+                            <i class="fas fa-fire"></i>
+                            <span id="streak-count">0 day streak</span>
+                        </div>
+                    </div>
+                    <div id="tasks-list" class="tasks-list"></div>
+                </div>
+            </div>
+
+            <!-- Calendar Page -->
+            <div id="calendar-page" class="page">
+                <div class="page-header">
+                    <h2>Calendar & Events</h2>
+                    <button id="add-event-btn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Event
+                    </button>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prev-month" class="calendar-nav">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="calendar-title"></h3>
+                        <button id="next-month" class="calendar-nav">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+
+                <div class="event-input-card" id="event-input-card" style="display: none;">
+                    <h4>Add New Event</h4>
+                    <input type="text" id="event-title" placeholder="Event title">
+                    <input type="date" id="event-date">
+                    <select id="event-type">
+                        <option value="assignment">Assignment</option>
+                        <option value="exam">Exam</option>
+                        <option value="study">Study Session</option>
+                        <option value="deadline">Deadline</option>
+                    </select>
+                    <div class="event-input-actions">
+                        <button id="save-event-btn" class="save-btn">Save</button>
+                        <button id="cancel-event-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Page -->
+            <div id="courses-page" class="page">
+                <div class="page-header">
+                    <h2>Course Management</h2>
+                    <button id="add-course-btn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Course
+                    </button>
+                </div>
+
+                <div class="course-input-card" id="course-input-card" style="display: none;">
+                    <h4>Add New Course</h4>
+                    <input type="text" id="course-name" placeholder="Course name">
+                    <textarea id="course-syllabus" placeholder="Enter syllabus topics (one per line)" rows="5"></textarea>
+                    <div class="course-input-actions">
+                        <button id="save-course-btn" class="save-btn">Save</button>
+                        <button id="cancel-course-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="courses-list" class="courses-list"></div>
+            </div>
+
+            
+            <div id="timer-page" class="page">
+                <div class="page-header">
+                    <h2>Focus Timer</h2>
+                    <div class="timer-modes">
+                        <button id="pomodoro-mode" class="mode-btn active">Pomodoro</button>
+                        <button id="custom-mode" class="mode-btn">Custom</button>
+                    </div>
+                </div>
+
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <div class="timer-progress" id="timer-progress"></div>
+                            <div class="timer-time" id="timer-time">25:00</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="start-timer" class="timer-btn start-btn">
+                            <i class="fas fa-play"></i>
+                            Start
+                        </button>
+                        <button id="pause-timer" class="timer-btn pause-btn" style="display: none;">
+                            <i class="fas fa-pause"></i>
+                            Pause
+                        </button>
+                        <button id="reset-timer" class="timer-btn reset-btn">
+                            <i class="fas fa-refresh"></i>
+                            Reset
+                        </button>
+                    </div>
+
+                    <div class="timer-settings">
+                        <div class="setting-group" id="pomodoro-settings">
+                            <label>Focus Time: <span id="focus-time-value">25</span> min</label>
+                            <input type="range" id="focus-time-slider" min="1" max="60" value="25">
+                            <label>Break Time: <span id="break-time-value">5</span> min</label>
+                            <input type="range" id="break-time-slider" min="1" max="30" value="5">
+                        </div>
+                        <div class="setting-group" id="custom-settings" style="display: none;">
+                            <label>Timer Duration: <span id="custom-time-value">25</span> min</label>
+                            <input type="range" id="custom-time-slider" min="1" max="120" value="25">
+                        </div>
+                    </div>
+
+                    <div class="ambient-controls">
+                        <h4>Ambient Sounds</h4>
+                        <div class="sound-buttons">
+                            <button class="sound-btn" data-sound="none">
+                                <i class="fas fa-volume-mute"></i>
+                                Silent
+                            </button>
+                            <button class="sound-btn" data-sound="coffee">
+                                <i class="fas fa-coffee"></i>
+                                Café
+                            </button>
+                            <button class="sound-btn" data-sound="rain">
+                                <i class="fas fa-cloud-rain"></i>
+                                Rain
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exams Page -->
+            <div id="exams-page" class="page">
+                <div class="page-header">
+                    <h2>Exam Planning</h2>
+                    <button id="add-exam-btn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Exam
+                    </button>
+                </div>
+
+                <div class="exam-input-card" id="exam-input-card" style="display: none;">
+                    <h4>Add New Exam</h4>
+                    <input type="text" id="exam-subject" placeholder="Subject">
+                    <input type="date" id="exam-date">
+                    <input type="time" id="exam-time">
+                    <textarea id="exam-topics" placeholder="Topics to review" rows="3"></textarea>
+                    <div class="exam-input-actions">
+                        <button id="save-exam-btn" class="save-btn">Save</button>
+                        <button id="cancel-exam-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="exams-list" class="exams-list"></div>
+            </div>
+
+            <!-- Notes Page -->
+            <div id="notes-page" class="page">
+                <div class="page-header">
+                    <h2>Notes & Journal</h2>
+                    <button id="add-note-btn" class="add-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Note
+                    </button>
+                </div>
+
+                <div class="note-input-card" id="note-input-card" style="display: none;">
+                    <input type="text" id="note-title" placeholder="Note title">
+                    <textarea id="note-content" placeholder="Write your thoughts..." rows="8"></textarea>
+                    <div class="note-input-actions">
+                        <button id="save-note-btn" class="save-btn">Save</button>
+                        <button id="cancel-note-btn" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="notes-list" class="notes-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
